@@ -1,37 +1,40 @@
-#pragma once
+#ifndef DIRECTORY_SCANNER_H
+#define DIRECTORY_SCANNER_H
 
-#include "file_info.h"
-#include "hash_function.h"
 #include <filesystem>
 #include <vector>
 #include <map>
 #include <set>
 #include <string>
 
+#include "file_info.h"
+#include "hash_function.h"
+
 namespace fs = std::filesystem;
 
 class DirectoryScanner {
 private:
-    std::set<fs::path> excludedPaths;
-    std::map<uintmax_t, std::vector<FileInfo>>& filesBySize;
-    HashFunction* hashFunc;
-    size_t blockSize;
-    size_t minSize;
-    const std::vector<std::string>& nameMasks;
-    int scanLevel;
+    std::set<fs::path> m_excluded_paths;
+    std::map<uintmax_t, std::vector<FileInfo>>& m_files_by_size;
+    HashFunction* m_hash_func;
+    size_t m_block_size;
+    size_t m_min_size;
+    const std::vector<std::string>& m_name_masks;
+    int m_scan_level;
 
-    bool isExcluded(const fs::path& path) const;
+    bool is_excluded(const fs::path& path) const;
 
 public:
     DirectoryScanner(
-        std::map<uintmax_t, std::vector<FileInfo>>& filesBySizeRef,
+        std::map<uintmax_t, std::vector<FileInfo>>& files_by_size_ref,
         HashFunction* hf,
-        size_t blockSz,
-        size_t minSz,
+        size_t block_sz,
+        size_t min_sz,
         const std::vector<std::string>& masks,
         int level
     );
 
-    void addExcludedPath(const fs::path& path);
-    void scanDirectory(const fs::path& rootDir);
+    void add_excluded_path(const fs::path& path);
+    void scan_directory(const fs::path& root_dir);
 };
+#endif // DIRECTORY_SCANNER_H

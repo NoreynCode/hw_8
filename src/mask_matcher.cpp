@@ -1,41 +1,38 @@
-#include "mask_matcher.h"
 #include <boost/algorithm/string.hpp>
 
-bool matchesMask(const std::string& filename, const std::vector<std::string>& masks) {
+#include "mask_matcher.h"
+
+bool matches_mask(const std::string& filename, const std::vector<std::string>& masks) {
     if (masks.empty()) return true;
 
-    std::string lowerFilename = filename;
-    boost::algorithm::to_lower(lowerFilename);
+    std::string lower_filename = filename;
+    boost::algorithm::to_lower(lower_filename);
 
     for (const auto& mask : masks) {
-        std::string lowerMask = mask;
-        boost::algorithm::to_lower(lowerMask);
+        std::string lower_mask = mask;
+        boost::algorithm::to_lower(lower_mask);
 
-        // Простая поддержка * в начале или конце
-        if (lowerMask.find('*') != std::string::npos) {
-            if (lowerMask.front() == '*' && lowerMask.back() == '*') {
-                // *something*
-                std::string middle = lowerMask.substr(1, lowerMask.length() - 2);
-                if (lowerFilename.find(middle) != std::string::npos) return true;
+        if (lower_mask.find('*') != std::string::npos) {
+            if (lower_mask.front() == '*' && lower_mask.back() == '*') {
+                std::string middle = lower_mask.substr(1, lower_mask.length() - 2);
+                if (lower_filename.find(middle) != std::string::npos) return true;
             }
-            else if (lowerMask.front() == '*') {
-                // *something
-                std::string suffix = lowerMask.substr(1);
-                if (lowerFilename.length() >= suffix.length() &&
-                    lowerFilename.substr(lowerFilename.length() - suffix.length()) == suffix) {
+            else if (lower_mask.front() == '*') {
+                std::string suffix = lower_mask.substr(1);
+                if (lower_filename.length() >= suffix.length() &&
+                    lower_filename.substr(lower_filename.length() - suffix.length()) == suffix) {
                     return true;
                 }
             }
-            else if (lowerMask.back() == '*') {
-                // something*
-                std::string prefix = lowerMask.substr(0, lowerMask.length() - 1);
-                if (lowerFilename.length() >= prefix.length() &&
-                    lowerFilename.substr(0, prefix.length()) == prefix) {
+            else if (lower_mask.back() == '*') {
+                std::string prefix = lower_mask.substr(0, lower_mask.length() - 1);
+                if (lower_filename.length() >= prefix.length() &&
+                    lower_filename.substr(0, prefix.length()) == prefix) {
                     return true;
                 }
             }
         }
-        else if (lowerFilename == lowerMask) {
+        else if (lower_filename == lower_mask) {
             return true;
         }
     }

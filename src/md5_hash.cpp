@@ -1,6 +1,8 @@
-#include "md5_hash.h"
 #include <boost/uuid/detail/md5.hpp>
 #include <cstring>
+#include <vector>
+
+#include "md5_hash.h"
 
 HashType MD5Hash::calculate(const char* data, size_t size) {
     boost::uuids::detail::md5 md5;
@@ -8,9 +10,12 @@ HashType MD5Hash::calculate(const char* data, size_t size) {
     boost::uuids::detail::md5::digest_type digest;
     md5.get_digest(digest);
 
-    // Берем первые 4 байта для получения 32-битного хеша
+    // Уменьшение коллизий
     HashType result = 0;
-    std::memcpy(&result, &digest, sizeof(HashType));
+    const uint32_t* digest32 = reinterpret_cast<const uint32_t*>(&digest);
+    for (size_t i = 0; i < sizeof(digest) / sizeof(uint32_t); ++i) {
+        result ^= digest32[i];
+    }
     return result;
 }
 

@@ -1,16 +1,18 @@
-#pragma once
+#ifndef FILE_INFO_H
+#define FILE_INFO_H
 
-#include "lazy_file.h"
 #include <filesystem>
 #include <memory>
 
+#include "lazy_file.h"
+
 namespace fs = std::filesystem;
 
-// Структура для хранения информации о файле
 struct FileInfo {
     fs::path path;
     uintmax_t size;
-    std::shared_ptr<LazyFile> lazyFile;
+    std::shared_ptr<LazyFile> lazy_file;
 
     FileInfo(const fs::path& p, uintmax_t sz, std::shared_ptr<LazyFile> lf);
 };
+#endif // FILE_INFO_H

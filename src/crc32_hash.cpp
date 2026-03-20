@@ -1,5 +1,6 @@
-#include "crc32_hash.h"
 #include <boost/crc.hpp>
+
+#include "crc32_hash.h"
 
 HashType CRC32Hash::calculate(const char* data, size_t size) {
     boost::crc_32_type result;

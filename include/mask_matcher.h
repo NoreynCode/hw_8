@@ -1,7 +1,9 @@
-#pragma once
+#ifndef MASK_MATCHER_H
+#define MASK_MATCHER_H
 
 #include <string>
 #include <vector>
 
-// Функция для проверки соответствия маске
-bool matchesMask(const std::string& filename, const std::vector<std::string>& masks);
+bool matches_mask(const std::string& filename, const std::vector<std::string>& masks);
+
+#endif // MASK_MATCHER_H
