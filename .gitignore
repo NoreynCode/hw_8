@@ -1,0 +1,13 @@
+/.vs
+/Boost
+/x64
+/tests/Tests
+/solid
+
+Boost*.*
+*.txt
+
+!*.hpp
+!*.h
+!*.cpp
+!CMakeLists.txt
